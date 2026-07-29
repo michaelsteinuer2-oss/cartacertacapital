@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise de perfil — cartas compatíveis | Carta Certa Capital</title>
+<meta name="description" content="Descubra em segundos quais cartas contempladas são compatíveis com o seu perfil.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A;--green:#4ADE80;--green-strong:#22C55E;
+  --ink:#111111;--line-dark:rgba(255,255,255,.09);
+  --font:'Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:#fff;min-height:100svh;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(760px 440px at 75% 95%,rgba(34,197,94,.28),transparent 62%),radial-gradient(520px 340px at 10% 0%,rgba(37,99,235,.14),transparent 60%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px;position:relative}
+.topbar{display:flex;justify-content:center;padding:26px 0 8px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.logo-img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 34px;border-radius:999px;font-size:16px;font-weight:800;border:none;cursor:pointer;font-family:inherit;background:var(--green);color:#052E16;transition:transform .25s,box-shadow .25s;width:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(74,222,128,.4)}
+
+/* etapas (telas) */
+.tela{display:none;padding:36px 0 80px;animation:fadeUp .7s cubic-bezier(.2,.7,.2,1)}
+.tela.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* tela 1: formulário */
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);color:var(--green);font-size:13px;font-weight:700}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+h1{font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:20px 0 12px}
+.sub{color:rgba(255,255,255,.68);font-size:16px;margin-bottom:34px}
+.card{background:linear-gradient(165deg,#141414,#0E150F);border:1px solid var(--line-dark);border-radius:22px;padding:32px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:7px}
+.field input,.field select{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line-dark);background:rgba(255,255,255,.05);color:#fff;font-size:15px;font-family:inherit;outline:none;transition:border-color .3s;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234ADE80' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.field select option{background:#141414}
+.field input::placeholder{color:rgba(255,255,255,.35)}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.mini{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.45);text-align:center}
+
+/* tela 2: analisando */
+.scan{max-width:440px;margin:60px auto 0;text-align:center}
+.radar{width:110px;height:110px;margin:0 auto 36px;border-radius:50%;border:2px solid rgba(74,222,128,.25);position:relative;display:grid;place-items:center}
+.radar::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(74,222,128,.12);animation:ring 2s ease-out infinite}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(74,222,128,.5),transparent 70deg);animation:spin 1.4s linear infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.3);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar .core{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--green),#16A34A);display:grid;place-items:center;font-size:26px;color:#052E16;position:relative;z-index:1}
+.scan h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.scan-steps{margin-top:30px;display:grid;gap:14px;text-align:left}
+.sstep{display:flex;align-items:center;gap:12px;font-size:15px;color:rgba(255,255,255,.4);transition:color .4s}
+.sstep .tick{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;transition:all .4s}
+.sstep.done{color:rgba(255,255,255,.85)}
+.sstep.done .tick{background:var(--green);border-color:var(--green);color:#052E16}
+.sstep.doing{color:#fff}
+.sstep.doing .tick{border-color:var(--green);animation:pulse 1.2s infinite}
+
+/* tela 3: resultado */
+.result-badge{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--green),#16A34A);display:grid;place-items:center;margin:10px auto 26px;font-size:40px;color:#052E16;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.result-head{text-align:center}
+.result-head h2{font-size:clamp(26px,4.6vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.12}
+.result-head h2 em{font-style:normal;color:var(--green)}
+.result-head p{color:rgba(255,255,255,.68);margin:14px 0 34px;font-size:16px}
+.faixa-cards{display:grid;gap:14px;margin-bottom:26px}
+.fcard{display:flex;align-items:center;gap:16px;background:linear-gradient(165deg,#141414,#0E150F);border:1px solid var(--line-dark);border-radius:18px;padding:20px 22px;animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) backwards}
+.fcard:nth-child(2){animation-delay:.15s}
+.fcard:nth-child(3){animation-delay:.3s}
+.fcard .ico{width:46px;height:46px;border-radius:13px;background:rgba(74,222,128,.14);display:grid;place-items:center;font-size:21px;flex:none}
+.fcard .t{font-weight:800;font-size:15.5px}
+.fcard .d{font-size:13.5px;color:rgba(255,255,255,.55)}
+.fcard .ok{margin-left:auto;flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--green);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.next{background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.25);border-radius:18px;padding:22px 24px;margin-bottom:26px;font-size:14.5px;color:rgba(255,255,255,.8)}
+.next b{color:var(--green)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+footer{padding:26px 0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.35);position:relative}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+<div class="topbar"><span class="logo"><img src="assets/logo.svg" alt="Carta Certa Capital" class="logo-img"></span></div>
+
+<!-- TELA 1: FORMULÁRIO -->
+<section class="tela on" id="t1">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="badge"><span class="dot"></span> Análise de perfil gratuita</span>
+      <h1>Descubra as cartas compatíveis com o seu perfil</h1>
+      <p class="sub">Responda 3 perguntas e veja na hora se existem cartas contempladas na sua faixa.</p>
+    </div>
+    <div class="card">
+      <form id="perfilForm">
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" type="text" placeholder="Como podemos te chamar?" required>
+        </div>
+        <div class="field">
+          <label for="objetivo">O que você quer conquistar?</label>
+          <select id="objetivo" required>
+            <option value="" disabled selected>Selecione…</option>
+            <option value="imovel">🏠 Comprar um imóvel</option>
+            <option value="carro">🚗 Comprar um carro</option>
+            <option value="quitar">🔓 Quitar meu financiamento</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="valor">Valor de crédito que você precisa</label>
+          <select id="valor" required>
+            <option value="" disabled selected>Selecione…</option>
+            <option value="100">Até R$ 100 mil</option>
+            <option value="300">R$ 100 mil – R$ 300 mil</option>
+            <option value="500">R$ 300 mil – R$ 500 mil</option>
+            <option value="1000">R$ 500 mil – R$ 1 milhão</option>
+            <option value="1001">Acima de R$ 1 milhão</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Analisar meu perfil →</button>
+        <p class="mini">🔒 Análise preliminar e gratuita — sem CPF, sem consulta ao seu nome.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TELA 2: ANALISANDO -->
+<section class="tela" id="t2">
+  <div class="wrap scan">
+    <div class="radar"><div class="core">📡</div></div>
+    <h2 id="scanTitle">Analisando seu perfil…</h2>
+    <div class="scan-steps">
+      <div class="sstep" id="s1"><span class="tick">✓</span> Verificando a faixa de crédito solicitada</div>
+      <div class="sstep" id="s2"><span class="tick">✓</span> Cruzando com as categorias de carta disponíveis</div>
+      <div class="sstep" id="s3"><span class="tick">✓</span> Montando o seu resultado</div>
+    </div>
+  </div>
+</section>
+
+<!-- TELA 3: RESULTADO -->
+<section class="tela" id="t3">
+  <div class="wrap">
+    <div class="result-head">
+      <div class="result-badge">🎉</div>
+      <h2 id="resTitle">Boa notícia!</h2>
+      <p id="resSub"></p>
+    </div>
+    <div class="faixa-cards" id="faixaCards"></div>
+    <div class="next"><b>Próximo passo:</b> nosso especialista confirma a disponibilidade e as condições exatas de cada carta na administradora — e te mostra tudo no WhatsApp, sem compromisso. A aprovação final da transferência é sempre feita pela administradora.</div>
+    <a class="btn" id="btnZap" href="#" target="_blank" rel="noopener">Ver minhas cartas no WhatsApp →</a>
+    <p class="mini">Cartas exibidas são exemplos típicos da faixa selecionada. Disponibilidade e valores exatos confirmados no atendimento.</p>
+  </div>
+</section>
+
+<footer>© 2026 Carta Certa Capital · Análise preliminar de compatibilidade — não constitui aprovação de crédito.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const telas={t1:$('t1'),t2:$('t2'),t3:$('t3')};
+function mostra(t){Object.values(telas).forEach(x=>x.classList.remove('on'));telas[t].classList.add('on');scrollTo({top:0,behavior:'smooth'})}
+
+/* catálogo de exemplos por objetivo/faixa (faixas típicas de mercado) */
+const exemplos={
+  imovel:{ico:'🏠',nome:'Carta imobiliária',usos:['Casa ou apartamento','Terreno ou construção','Imóvel comercial']},
+  carro:{ico:'🚗',nome:'Carta de veículo',usos:['Carro novo ou usado','Utilitários e picapes','Motos']},
+  quitar:{ico:'🔓',nome:'Carta imobiliária p/ quitação',usos:['Quitação de financiamento','Troca de dívida cara','Amortização']}
+};
+const faixas={
+  '100':'até R$ 100 mil','300':'entre R$ 100 e 300 mil','500':'entre R$ 300 e 500 mil',
+  '1000':'entre R$ 500 mil e R$ 1 milhão','1001':'acima de R$ 1 milhão'
+};
+
+$('perfilForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('nome').value.trim().split(' ')[0];
+  const obj=$('objetivo').value,val=$('valor').value;
+
+  mostra('t2');
+  const passos=['s1','s2','s3'];
+  passos.forEach((id,i)=>{
+    setTimeout(()=>{ $(id).classList.add('doing'); },i*900);
+    setTimeout(()=>{ $(id).classList.remove('doing');$(id).classList.add('done'); },i*900+850);
+  });
+  setTimeout(()=>{
+    const ex=exemplos[obj];
+    const nomeCap=nome.charAt(0).toUpperCase()+nome.slice(1);
+    $('resTitle').innerHTML=`Boa notícia, <em>${nomeCap}</em>! 🎯`;
+    $('resSub').textContent=`Seu perfil é compatível com cartas contempladas ${faixas[val]}. Veja os tipos de carta que atendem o seu objetivo:`;
+    $('faixaCards').innerHTML=ex.usos.map(u=>`
+      <div class="fcard">
+        <div class="ico">${ex.ico}</div>
+        <div><div class="t">${ex.nome}</div><div class="d">${u} · crédito ${faixas[val]}</div></div>
+        <span class="ok">COMPATÍVEL</span>
+      </div>`).join('');
+    const msg=encodeURIComponent(`Oi! Sou ${nomeCap}. Fiz a análise de perfil no site: objetivo ${$('objetivo').selectedOptions[0].text.replace(/^\S+\s/,'')}, crédito ${faixas[val]}. Quero ver as cartas disponíveis!`);
+    $('btnZap').href=`https://wa.me/5547992936156?text=${msg}`;
+    mostra('t3');
+    confete();
+  },passos.length*900+500);
+});
+
+/* confete */
+function confete(){
+  const c=$('confetti'),ctx=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  const cores=['#4ADE80','#22C55E','#A7F3D0','#FFFFFF','#93C5FD'];
+  const ps=Array.from({length:140},()=>({
+    x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,
+    w:6+Math.random()*6,h:8+Math.random()*8,
+    vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,
+    rot:Math.random()*Math.PI,vr:-.1+Math.random()*.2,
+    cor:cores[Math.random()*cores.length|0]
+  }));
+  let t0=performance.now();
+  (function tick(t){
+    ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.fillStyle=p.cor;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+    });
+    if(t-t0<3800)requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+</script>
+</body>
+</html>
